@@ -1,10 +1,4 @@
 #!/bin/sh
-
-# todo
-# docker build
-# docker run db
-# docker run orderservice
-
 set -e
 
 echo "1. Creating persistent volume for the db"
@@ -19,17 +13,17 @@ docker run -d --name postgres-db --network host \
 
 
 echo "3. Downloading the PostgreSQL Extension in VSCode and creating the conection to the database"
-
+sleep 3
 
 echo "4. Compiling the multistage image of the Dockerfile"
 docker build -t orderservice .
 
 
 echo "5. Change the buil-application.sh file to be executable (just in case it is not executable)"
-
+sleep 3
 
 echo "6. Changing the port in debug.env file to 5432"
-
+sleep 3
 
 echo "7. Initializing the Orderservice container"
 docker run -d --name orderservice-app --network host --env-file debug.env orderservice
